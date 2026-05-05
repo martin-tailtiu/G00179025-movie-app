@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Favourites</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/home">
+        Home
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Favourite Movies</h2>
+
+  <p>
+    Movies added to favourites are shown here.
+  </p>
+
+  @for (movie of favourites; track movie.id) {
+    <ion-item>
+  
+      @if (movie.poster_path) {
+        <img
+          [src]="imageBaseUrl + movie.poster_path"
+          alt="Movie poster"
+          width="80"
+          style="margin-right: 12px;">
+      } @else {
+        <p style="margin-right: 12px;">No image</p>
+      }
+  
+      <ion-label>
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.overview }}</p>
+  
+        <ion-button
+          [routerLink]="['/movie-details']"
+          [state]="{ movie: movie }">
+          Details
+        </ion-button>
+      </ion-label>
+    </ion-item>
+  } @empty {
+      <ion-item>
+        <ion-label>
+          No favourites added yet.
+        </ion-label>
+      </ion-item>
+    }
+
+</ion-content>

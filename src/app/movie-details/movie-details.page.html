@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Movie Details</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/home">
+        Home
+      </ion-button>
+
+      <ion-button routerLink="/favourites">
+        Favourites
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (movie) {
+
+    <h2>{{ movie.title }}</h2>
+
+    @if (movie.poster_path) {
+      <img
+        [src]="imageBaseUrl + movie.poster_path"
+        alt="Movie poster"
+        width="200">
+    } @else {
+      <p>No image</p>
+    }
+    
+    <p>
+      {{ movie.overview }}
+    </p>
+
+    @if (isFavourite) {
+      <ion-button expand="block" color="danger" (click)="removeFromFavourites()">
+        Remove From Favourites
+      </ion-button>
+    } @else {
+      <ion-button expand="block" (click)="addToFavourites()">
+        Add To Favourites
+      </ion-button>
+    }
+
+    <h3>Cast</h3>
+
+    <ion-list>
+      @for (castMember of cast; track castMember.id) {
+        <ion-item
+          button
+          [routerLink]="['/person-details']"
+          [state]="{ person: castMember }">
+
+          <ion-label>
+            <h2>{{ castMember.name }}</h2>
+            <p>Character: {{ castMember.character }}</p>
+          </ion-label>
+
+        </ion-item>
+      } @empty {
+        <ion-item>
+          <ion-label>
+            No cast details available.
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+
+    <h3>Crew</h3>
+
+    <ion-list>
+      @for (crewMember of crew; track crewMember.credit_id) {
+        <ion-item
+          button
+          [routerLink]="['/person-details']"
+          [state]="{ person: crewMember }">
+
+          <ion-label>
+            <h2>{{ crewMember.name }}</h2>
+            <p>Job: {{ crewMember.job }}</p>
+          </ion-label>
+
+        </ion-item>
+      } @empty {
+        <ion-item>
+          <ion-label>
+            No crew details available.
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+
+  } @else {
+
+    <h2>No movie selected</h2>
+
+    <p>
+      Please return to the Home Page and select a movie.
+    </p>
+
+    <ion-button routerLink="/home">
+      Go to Home Page
+    </ion-button>
+
+  }
+
+</ion-content>

@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Person Details</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/home">
+        Home
+      </ion-button>
+
+      <ion-button routerLink="/favourites">
+        Favourites
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (personDetails) {
+
+    <h2>{{ personDetails.name }}</h2>
+
+    @if (personDetails.profile_path) {
+      <img
+        [src]="imageBaseUrl + personDetails.profile_path"
+        alt="Person image"
+        width="200">
+    } @else {
+      <p>No image</p>
+    }
+
+    @if (personDetails.birthday) {
+      <p><strong>Date of birth:</strong> {{ personDetails.birthday }}</p>
+    }
+
+    @if (personDetails.deathday) {
+      <p><strong>Date of death:</strong> {{ personDetails.deathday }}</p>
+    }
+
+    @if (personDetails.also_known_as && personDetails.also_known_as.length > 0) {
+      <p>
+        <strong>Also known as:</strong>
+        {{ personDetails.also_known_as.join(', ') }}
+      </p>
+    }
+
+    <h3>Description</h3>
+
+    @if (personDetails.biography) {
+      <p>{{ personDetails.biography }}</p>
+    } @else {
+      <p>No biography available.</p>
+    }
+
+    <h3>Other Movies</h3>
+
+    <ion-list>
+      @for (movie of movieCredits; track movie.credit_id) {
+        <ion-item
+          button
+          [routerLink]="['/movie-details']"
+          [state]="{ movie: movie }">
+
+          <ion-label>
+            <h2>{{ movie.title }}</h2>
+            <p>{{ movie.character }}</p>
+          </ion-label>
+
+        </ion-item>
+      } @empty {
+        <ion-item>
+          <ion-label>
+            No other movies available.
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+
+  } @else {
+
+    <h2>No person selected</h2>
+
+    <p>
+      Please return to a movie and select a cast or crew member.
+    </p>
+
+    <ion-button routerLink="/home">
+      Go to Home Page
+    </ion-button>
+
+  }
+
+</ion-content>

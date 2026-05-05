@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Movie App</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/favourites">
+        Favourites
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>G00179025</h2>
+
+  <p>
+    Search for movies or view today's trending movies.
+  </p>
+
+  <ion-searchbar
+    placeholder="Search for a movie"
+    (ionInput)="updateSearchText($event)">
+  </ion-searchbar>
+
+  <ion-button expand="block" (click)="searchMovies()">
+    Search
+  </ion-button>
+
+  <h3>Today's Trending Movies</h3>
+
+  <ion-list>
+    @for (movie of movies; track movie.id) {
+      <ion-item
+        button
+        [routerLink]="['/movie-details']"
+        [state]="{ movie: movie }">
+  
+        @if (movie.poster_path) {
+          <img
+            [src]="imageBaseUrl + movie.poster_path"
+            alt="Movie poster"
+            width="80"
+            style="margin-right: 12px;">
+        } @else {
+          <p style="margin-right: 12px;">No image</p>
+        }
+  
+        <ion-label>
+          <h2>{{ movie.title }}</h2>
+          <p>{{ movie.overview }}</p>
+        </ion-label>
+  
+      </ion-item>
+    } @empty {
+      <ion-item>
+        <ion-label>
+          No movies loaded yet.
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+
+</ion-content>
